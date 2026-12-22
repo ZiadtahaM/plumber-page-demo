@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stonebridge Plumbing &amp; Heating | Sample single-page site</title>
+<meta name="description" content="A sample single-page website for a fictional Galway plumbing and heating business, built to show a single-page redesign.">
+<meta name="theme-color" content="#101F26">
+<meta property="og:title" content="Stonebridge Plumbing &amp; Heating | Sample single-page site">
+<meta property="og:description" content="A sample single-page site for a fictional Galway plumbing and heating business. Design demonstration, not a live business.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ziadtaham.github.io/plumber-page-demo/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stonebridge Plumbing and Heating, a sample single-page site for a fictional Galway trade business">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Stonebridge Plumbing &amp; Heating | Sample single-page site">
+<meta name="twitter:description" content="A sample single-page site for a fictional Galway plumbing and heating business. Design demonstration, not a live business.">
+<meta name="twitter:image" content="https://ziadtaham.github.io/plumber-page-demo/og-card.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101F26'/%3E%3Cpath d='M16 6c4 5.2 6.4 8.2 6.4 11.4A6.4 6.4 0 0 1 16 24a6.4 6.4 0 0 1-6.4-6.6C9.6 14.2 12 11.2 16 6z' fill='%23B4643A'/%3E%3C/svg%3E">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{
+  font-family:Archivo;
+  src:url(archivo.woff2) format('woff2');
+  font-weight:400 800;
+  font-style:normal;
+  font-display:swap;
+}
+:root{
+  --ink:#101F26;
+  --ink-soft:#1C333B;
+  --paper:#F8F5EF;
+  --paper-2:#EFEAE0;
+  --copper:#A85B33;
+  --copper-light:#C4764A;
+  --muted:#586A6D;
+  --rule:#DAD3C5;
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:Archivo,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:17px;
+  line-height:1.6;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:10px 16px;z-index:50}
+.skip:focus{left:12px;top:12px}
+.demo-bar{background:var(--copper);color:#fff}
+.demo-bar .wrap{padding-top:11px;padding-bottom:11px;font-size:13.5px;line-height:1.45;font-weight:500}
+.demo-bar b{font-weight:700}
+
+/* ---------- header ---------- */
+header.site{border-bottom:1px solid var(--rule);background:var(--paper)}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:20px;padding-bottom:20px}
+.brand{text-decoration:none;display:block}
+.brand b{
+  display:block;font-weight:800;font-size:19px;letter-spacing:-.015em;line-height:1.2;
+}
+.brand span{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.hdr-right{display:flex;align-items:center;gap:26px}
+.hours{font-size:14px;color:var(--muted);line-height:1.35}
+.hours b{display:block;color:var(--ink);font-weight:600;font-size:14px}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+  background:var(--ink);color:#fff;font-weight:600;font-size:15.5px;
+  padding:13px 20px;border:1px solid var(--ink);border-radius:2px;
+  transition:background .15s ease,border-color .15s ease;
+}
+.btn:hover{background:var(--copper);border-color:var(--copper)}
+.btn svg{flex:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+
+/* ---------- hero ---------- */
+.hero{padding:64px 0 72px}
+.hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:60px;align-items:center}
+.eyebrow{
+  font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--copper);
+  font-weight:700;margin:0 0 18px;
+}
+h1{
+  font-size:clamp(34px,4.4vw,56px);line-height:1.04;letter-spacing:-.028em;
+  font-weight:800;margin:0 0 22px;
+}
+.lede{font-size:18px;line-height:1.62;color:#2B3A3D;margin:0 0 30px;max-width:34em}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.link-arrow{
+  font-weight:600;font-size:15.5px;text-decoration:none;border-bottom:1.5px solid var(--copper);
+  padding-bottom:2px;
+}
+.link-arrow:hover{color:var(--copper)}
+.facts{
+  list-style:none;margin:38px 0 0;padding:22px 0 0;border-top:1px solid var(--rule);
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px 22px;
+}
+.facts li{font-size:14.5px;line-height:1.45;color:var(--muted)}
+.facts b{display:block;color:var(--ink);font-weight:700;font-size:15px;letter-spacing:-.01em}
+figure.hero-shot{margin:0}
+.hero-shot .frame{border:1px solid var(--rule);background:var(--paper-2);padding:10px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ba figure{margin:0}
+.ba img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.ba figcaption{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:9px;font-weight:600}
+figcaption{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.45}
+
+/* ---------- section base ---------- */
+section{padding:76px 0;border-top:1px solid var(--rule)}
+h2{font-size:clamp(25px,2.6vw,34px);line-height:1.12;letter-spacing:-.022em;font-weight:800;margin:0 0 14px}
+.section-intro{font-size:17px;color:#2B3A3D;max-width:44em;margin:0 0 40px}
+
+/* ---------- services ---------- */
+.services-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.svc h3{
+  font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
+  color:var(--copper);margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--rule);
+}
+.svc ul{list-style:none;margin:0;padding:0}
+.svc li{
+  padding:11px 0 11px 26px;position:relative;font-size:16.5px;border-bottom:1px solid #E6E0D4;
+}
+.svc li:before{
+  content:"";position:absolute;left:0;top:19px;width:9px;height:9px;
+  border:1.5px solid var(--copper);border-radius:50%;
+}
+.svc li:last-child{border-bottom:0}
+.note{
+  margin:36px 0 0;padding:20px 24px;background:var(--paper-2);
+  border-left:3px solid var(--copper);font-size:15.5px;line-height:1.6;max-width:46em;
+}
+
+/* ---------- work ---------- */
+.work-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.work-grid figure{margin:0}
+.work-grid img{width:100%;aspect-ratio:3/2;object-fit:cover;border:1px solid var(--rule)}
+.work-grid figcaption{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.4}
+
+/* ---------- steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;counter-reset:step}
+.step{border-top:2px solid var(--ink);padding-top:18px}
+.step .num{
+  display:block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--copper);font-weight:700;margin-bottom:8px;
+}
+.step h3{font-size:19px;margin:0 0 8px;letter-spacing:-.015em;font-weight:700;line-height:1.25}
+.step p{margin:0;font-size:15.5px;color:var(--muted);line-height:1.55}
+
+/* ---------- hours ---------- */
+.hours-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.hours-table{width:100%;border-collapse:collapse;font-size:16.5px}
+.hours-table th,.hours-table td{text-align:left;padding:14px 0;border-bottom:1px solid #E6E0D4;font-weight:400}
+.hours-table th{font-weight:600}
+.hours-table td{text-align:right;color:#2B3A3D}
+.emergency{margin:24px 0 0;font-size:15.5px;line-height:1.6;color:#2B3A3D}
+.emergency b{color:var(--ink)}
+.area p{font-size:16.5px;line-height:1.62;margin:0 0 16px;color:#2B3A3D}
+.area .base{font-weight:600;color:var(--ink)}
+
+/* ---------- contact ---------- */
+.contact{background:var(--ink);color:#E8E4DA;border-top:1px solid var(--ink)}
+.contact h2{color:#fff}
+.contact .section-intro{color:#B9C2C2}
+.contact-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:60px}
+.contact .eyebrow{color:var(--copper-light)}
+.big-phone{
+  display:inline-block;font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.02em;
+  color:#fff;text-decoration:none;line-height:1.1;margin:4px 0 6px;
+}
+.big-phone:hover{color:var(--copper-light)}
+.contact-line{font-size:15.5px;color:#B9C2C2;margin:0 0 26px}
+.contact-line a{color:#E8E4DA}
+.contact dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:15.5px}
+.contact dt{color:#8E9B9C}
+.contact dd{margin:0;color:#E8E4DA}
+form{margin:0}
+.field{margin:0 0 16px}
+label{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#A9B4B4;margin-bottom:7px;font-weight:600}
+input,textarea{
+  width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;
+  border:1px solid #fff;border-radius:2px;padding:12px 14px;
+}
+input:focus,textarea:focus{outline:2px solid var(--copper-light);outline-offset:1px}
+textarea{min-height:120px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form button{
+  font:inherit;font-weight:600;font-size:16px;cursor:pointer;
+  background:var(--copper);color:#fff;border:1px solid var(--copper);
+  padding:14px 26px;border-radius:2px;
+}
+.form button:hover{background:var(--copper-light);border-color:var(--copper-light)}
+.form-note{font-size:13.5px;color:#8E9B9C;margin:12px 0 0;line-height:1.5}
+.form-status{font-size:14.5px;color:#fff;margin:12px 0 0;min-height:1.2em}
+
+/* ---------- footer ---------- */
+footer.site{padding:44px 0 40px;background:var(--paper);font-size:14.5px;color:var(--muted)}
+.foot{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-start}
+.foot b{color:var(--ink);font-weight:700}
+.foot a{text-decoration:none;border-bottom:1px solid var(--rule)}
+.foot a:hover{border-color:var(--copper);color:var(--ink)}
+.foot .small{font-size:12.5px;margin-top:10px}
+.credit{font-size:12.5px;color:#8A9597;margin-top:18px}
+
+/* ---------- mobile call bar ---------- */
+.callbar{display:none}
+
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .hero-shot{order:2}
+  .facts{grid-template-columns:1fr 1fr}
+  .services-grid{grid-template-columns:1fr;gap:40px}
+  .work-grid{grid-template-columns:1fr 1fr;gap:18px}
+  .steps{grid-template-columns:1fr;gap:26px}
+  .hours-grid{grid-template-columns:1fr;gap:36px}
+  .contact-grid{grid-template-columns:1fr;gap:40px}
+  .hours{display:none}
+}
+@media (max-width:720px){
+  body{font-size:16.5px;padding-bottom:66px}
+  .wrap{padding:0 20px}
+  .hero{padding:36px 0 52px}
+  section{padding:52px 0}
+  h1{font-size:clamp(31px,8.6vw,40px)}
+  .lede{font-size:16.5px}
+  .hdr{padding-top:14px;padding-bottom:14px;gap:10px}
+  .brand b{font-size:15px;white-space:nowrap}
+  .brand span{display:none}
+  .hdr .btn{padding:11px 12px;font-size:13.5px;white-space:nowrap}
+  .hdr .btn svg{display:none}
+  body{font-size:16px}
+  .facts{grid-template-columns:1fr;gap:12px;margin-top:30px}
+  .facts li{display:flex;gap:8px;align-items:baseline}
+  .facts li b{display:inline;font-size:14.5px}
+  .cta-row{gap:14px}
+  .cta-row .btn{width:100%;justify-content:center}
+  .work-grid{gap:14px}
+  .form-row{grid-template-columns:1fr}
+  .callbar{
+    display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;
+    background:var(--ink);border-top:1px solid #2A424A;
+  }
+  .callbar a{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:10px;
+    color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:15px 12px;
+  }
+  .callbar a+a{border-left:1px solid #2A424A;flex:0 0 auto;padding-left:20px;padding-right:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="demo-bar">
+  <div class="wrap"><b>Demonstration page.</b> Stonebridge Plumbing &amp; Heating is a fictional business. This is a sample single-page rebuild, built to show a redesign. It is not a live site.</div>
+</div>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap hdr">
+    <a class="brand" href="#top">
+      <b>Stonebridge Plumbing &amp; Heating</b>
+      <span>Plumbing and heating, Co. Galway</span>
+    </a>
+    <div class="hdr-right">
+      <div class="hours"><b>Mon to Fri</b>7am to 5pm</div>
+      <a class="btn" href="tel:091000000">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 3.5 9 3l1.7 4.2-2 1.5a11 11 0 0 0 6.6 6.6l1.5-2L21 15l-.5 2.4c-.2 1.1-1.2 1.9-2.3 1.8C10.9 18.6 5.4 13.1 4.8 5.8 4.7 4.7 5.5 3.7 6.6 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <span>091 000 000</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Plumber and heating contractor, Co. Galway</p>
+        <h1>Plumbing and heating across Galway city and county.</h1>
+        <p class="lede">Domestic and commercial plumbing and heating, from a leaking tap to a full bathroom refit, along with oil boilers, heat pumps, underfloor heating and solar. Small and large jobs are both welcome.</p>
+        <div class="cta-row">
+          <a class="btn" href="tel:091000000">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 3.5 9 3l1.7 4.2-2 1.5a11 11 0 0 0 6.6 6.6l1.5-2L21 15l-.5 2.4c-.2 1.1-1.2 1.9-2.3 1.8C10.9 18.6 5.4 13.1 4.8 5.8 4.7 4.7 5.5 3.7 6.6 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            Call 091 000 000
+          </a>
+          <a class="link-arrow" href="#contact">Send an enquiry</a>
+        </div>
+        <ul class="facts">
+          <li><b>Fixed call-out</b>quoted before we start</li>
+          <li><b>Mon to Fri, 7am to 5pm</b>no 24-hour service</li>
+          <li><b>Insured</b>domestic and commercial</li>
+        </ul>
+      </div>
+      <figure class="hero-shot">
+        <div class="frame">
+          <img src="hero.jpg" width="1200" height="900" alt="A refurbished bathroom with a glass shower, vanity and free-standing bath" fetchpriority="high">
+        </div>
+        <figcaption>Sample photograph, used to show the layout.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <h2>What we do</h2>
+      <p class="section-intro">Domestic and commercial plumbing and heating across Galway City and County. Small and large jobs are welcome. We don't work on gas boilers.</p>
+      <div class="services-grid">
+        <div class="svc">
+          <h3>Plumbing</h3>
+          <ul>
+            <li>General plumbing maintenance</li>
+            <li>Leaking taps and burst pipes</li>
+            <li>Bathroom renovations</li>
+            <li>Kitchen sinks and waste disposal</li>
+            <li>Power showers and electric showers</li>
+            <li>Water pumps</li>
+            <li>Drainage problems</li>
+          </ul>
+        </div>
+        <div class="svc">
+          <h3>Heating</h3>
+          <ul>
+            <li>Oil boiler servicing, repair and installation</li>
+            <li>Geothermal and ground source heat pumps</li>
+            <li>Air to water heat pumps</li>
+            <li>Underfloor heating systems</li>
+            <li>Solar panel installation</li>
+            <li>Solid fuel stove installation and service</li>
+            <li>Radiator maintenance and replacement</li>
+            <li>Power flushing</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note"><b>Oil boiler service.</b> An annual service is a safety check as much as a tune-up. It lowers the risk of a carbon monoxide leak, lengthens the life of the boiler and lowers the chance of an expensive fault. Some home insurance policies ask for it.</p>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <h2>Recent work</h2>
+      <p class="section-intro">Sample photographs, used to show how a work strip sits on the page.</p>
+      <div class="work-grid">
+        <figure>
+          <img src="work-1.jpg" width="560" height="373" loading="lazy" alt="A bathroom with a marble shower enclosure and a dark vanity">
+          <figcaption>Bathroom refit</figcaption>
+        </figure>
+        <figure>
+          <img src="work-2.jpg" width="560" height="373" loading="lazy" alt="A bathroom with a free-standing bath, vanity and plants">
+          <figcaption>Bath and vanity</figcaption>
+        </figure>
+        <figure>
+          <img src="work-3.jpg" width="560" height="373" loading="lazy" alt="A free-standing bath against a textured wall">
+          <figcaption>Free-standing bath</figcaption>
+        </figure>
+        <figure>
+          <img src="work-4.jpg" width="560" height="373" loading="lazy" alt="A walk-in shower with a glass screen and a wooden vanity">
+          <figcaption>Walk-in shower</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>How a call-out works</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="num">Step one</span>
+          <h3>Call</h3>
+          <p>Ring <a href="tel:091000000">091 000 000</a> and tell us what the problem is, and where you are in the county.</p>
+        </div>
+        <div class="step">
+          <span class="num">Step two</span>
+          <h3>Agree a time</h3>
+          <p>We agree a day and a time, and we show up when we say we will.</p>
+        </div>
+        <div class="step">
+          <span class="num">Step three</span>
+          <h3>The call-out charge</h3>
+          <p>The call-out charge is agreed before we start, and materials are quoted before any work begins.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hours">
+    <div class="wrap">
+      <h2>Hours and area</h2>
+      <div class="hours-grid">
+        <div>
+          <table class="hours-table">
+            <tbody>
+              <tr><th scope="row">Monday to Friday</th><td>7am to 5pm</td></tr>
+            </tbody>
+          </table>
+          <p class="emergency"><b>No 24-hour service.</b> If water is escaping and you cannot stop it, turn it off at the mains and ring first thing in the morning.</p>
+        </div>
+        <div class="area">
+          <p class="base">Based in Co. Galway.</p>
+          <p>We work across Galway City and County, and the greater Galway area. Domestic and commercial jobs, from a single leaking tap to a full heating system.</p>
+          <p>Fully insured, domestic and commercial.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <p class="eyebrow">Get in touch</p>
+      <h2>Tell us what needs doing</h2>
+      <p class="section-intro">Ring us, or send an enquiry below. On this demonstration page the number and the form are inert.</p>
+      <div class="contact-grid">
+        <div>
+          <a class="big-phone" href="tel:091000000">091 000 000</a>
+          <p class="contact-line">Mon to Fri, 7am to 5pm<br><a href="mailto:hello@example.com">hello@example.com</a></p>
+          <dl>
+            <dt>Based in</dt><dd>Co. Galway</dd>
+            <dt>Working</dt><dd>Galway City and County</dd>
+            <dt>Call-out</dt><dd>Agreed before we start</dd>
+          </dl>
+        </div>
+        <form class="form" id="enquiry" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="phone">Phone number</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="email">Email (optional)</label>
+            <input id="email" name="email" type="email" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="message">What needs doing?</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          <button type="submit">Send enquiry</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <p class="form-note">Demonstration form. Nothing is sent and no message leaves this page.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <b>Stonebridge Plumbing &amp; Heating</b><br>
+        Co. Galway<br>
+        <a href="tel:091000000">091 000 000</a> &middot; <a href="mailto:hello@example.com">hello@example.com</a>
+      </div>
+      <div>
+        Sample business<br>
+        Fictional name and details
+        <div class="small">Sample page, built to show a single-page redesign</div>
+      </div>
+    </div>
+    <p class="credit">Demonstration only. No real business, no enquiries, no messages sent.</p>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a href="tel:091000000">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 3.5 9 3l1.7 4.2-2 1.5a11 11 0 0 0 6.6 6.6l1.5-2L21 15l-.5 2.4c-.2 1.1-1.2 1.9-2.3 1.8C10.9 18.6 5.4 13.1 4.8 5.8 4.7 4.7 5.5 3.7 6.6 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    Call 091 000 000
+  </a>
+  <a href="#contact" aria-label="Send an enquiry">Enquiry</a>
+</div>
+
+<script>
+(function(){
+  var f=document.getElementById('enquiry'),s=document.getElementById('form-status');
+  if(!f)return;
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=f.name.value.trim(),phone=f.phone.value.trim(),msg=f.message.value.trim();
+    if(!name||!phone||!msg){s.textContent='Please add your name, a phone number and a short message.';return;}
+    s.textContent='This is a demonstration form. Nothing was sent.';
+    f.reset();
+  });
+})();
+</script>
+</body>
+</html>
